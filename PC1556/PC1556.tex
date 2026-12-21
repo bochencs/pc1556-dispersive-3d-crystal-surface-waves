@@ -1,0 +1,689 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.94in,bottom=0.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype,booktabs,xcolor,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{153B52}
+\definecolor{accent}{HTML}{006B6F}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\color{accent}\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\renewcommand{\theequation}{\arabic{equation}}
+\pagestyle{empty}
+\begin{document}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\sfw}{\operatorname{sf}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\bbC}{\mathbb C}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\newcommand{\occ}{\mathcal P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\TT}{\mathbb T}
+{\sffamily\small\bfseries\color{accent} MATHEMATICAL PHOTONICS \quad / \quad SURFACE SPECTRA}\par
+\vspace{6pt}
+{\color{ink}\fontsize{24}{27}\selectfont\bfseries
+Surface waves in dispersive three-dimensional crystals\par}
+\vspace{6pt}
+
+At a fixed tangential Bloch vector a wave can lie inside a bulk radiation band. A symmetry may keep it in a sector with a projected gap. We give two integer tests in that sector. One uses only the periodic bulk media. The other detects modes at a specified termination. We then continue the prediction to outgoing resonances, where projection onto radiation channels decides confinement.
+
+\subsection*{Results}
+\textbf{A closed cycle of terminations or media.} For the six-component Maxwell pencil, two bulk Chern numbers give the signed number of interface frequencies crossing a reference frequency. Sliding just the right crystal by one cell to the left gives one upward crossing per occupied right bulk band, counted with sign. Here occupation has a finite definition at the probe frequency even for material dispersion and nontrivial static kernels.
+
+\textbf{One specified interface.} A relative index of two spectral projections gives the exact number of localized modes in a common projected gap interval. It uses only the interface at the two ends in frequency, together with transport of the periodic bulk projections between them. The difference entering the index is compact. There is no scan for interface poles inside the interval.
+
+\textbf{Opening radiation channels.} Small passive loss preserves the integer prediction in a narrow complex window. If an open complementary sector is regular, weak symmetry breaking also preserves the crossing number on the outgoing sheet. A positive flux coefficient converts a simple embedded mode into a resonance with a quadratic linewidth contribution.
+
+\textbf{The lowest bands.} A bounded change on both sides of the probe pencil gives a continuous bulk projection even at zero wave vector. Its boundary class equals the physical interface class for a complete common gap. Tangential loops through zero require only their own projected gap.
+
+\textbf{A pair of different three-dimensional crystals.} We construct an open perturbative range with nonzero bulk prediction and a propagating polarization at the same frequency and tangential vector. Two cuts with the same bulk materials give respectively zero and one nearby surface mode. The latter has amplitude attenuation
+\[
+ (5/64+O(\rho))\,\gamma+
+ \left(\frac{3q\cos^2(q\pi/4)}{338\pi}+O(\rho)\right)\delta^2
+ +O(\gamma^2+\gamma\delta^2+\delta^4),
+ \qquad q=\sqrt3/2 ,
+\]
+for material damping $\gamma$, interface coupling $\delta$ and sufficiently small nonzero three-dimensional modulation $\rho$. Both leading coefficients are strictly positive. The derivation retains every diffraction order. In the lossless mirror-symmetric pair the crossing is unique over the whole translation cycle. Its limiting structural slope is $9/16$, while the energy velocity along the interface tends to $3/16$. The modulation shifts the crossing to an earlier cut and separates the one-sided slopes at the original seam.
+
+\newpage
+\section{The cylinder and the gap}
+Use fields proportional to $e^{-izt_{\rm phys}}$. Write $x$ for the normal coordinate, $(y,w)$ for the tangential ones and $t$ for a structural parameter. At a fixed tangential Bloch vector $k$, work on the cylinder $\R\times\TT^2$ with the corresponding quasi-periodic conditions. On pairs $u=(E,H)$ let
+\[
+ W=\begin{pmatrix}0&i\curl\\-i\curl&0\end{pmatrix},
+ \qquad A(z)=W-B(z),\qquad B(z)=z M(z).
+\]
+Use the full distributional curl domain in $L^2$. Thus $W$ is self-adjoint by Fourier transformation. Across jumps the tangential traces of both fields agree. Taking divergences of the equations supplies the source-free divergence constraints. The theorem uses no artificial boundary in the normal direction.
+
+Use a common normal period $L$ in the two tails. The tensor $M$ is a bounded multiplication matrix, tangentially periodic, exactly equal to the respective periodic crystals outside a fixed strip. It may couple all six components. Use a compact positive frequency interval of transparency with analytic continuation to its neighborhood. Assume on this interval
+\begin{equation}
+ B=B^*,\qquad B\ge bI,\qquad \partial_\omega B\ge b'I,\qquad b,b'>0 .
+ \label{eq:energy}
+\end{equation}
+These are local frequency assumptions on causal materials. We only require them for the starting lossless path. Theorems 3 and 4 specify conditions for subsequent loss and radiation. Material poles and thresholds need separate analyses.
+
+The construction works on all fields, or on a fixed reducing symmetry sector. For the latter take an orthogonal projection acting identically in each normal slice and commuting with $W$, the material and the electric/magnetic splitting. The axial-vector action on $H$ is essential for a mirror. A \emph{projected gap} here means that both bulk pencils in this sector are invertible for every real normal Bloch phase $\theta$. Normal quasi-periodicity is $u(x+L)=e^{i\theta}u(x)$. Other sectors and other $k$ need have no gap.
+
+\subsection*{Regularity under motion}
+For a cycle, all data agree at $t=0,1$. Assume uniform bounds and continuity in measure on each cell for the material, jointly with real frequency, with uniform analytic bounds nearby. Strong continuity and strong adjoint continuity extend to complex frequencies by finite differences on the real interval followed by uniformly convergent Taylor series on smaller disks. There are finitely many exceptional cells and two repeated tails. These conditions include translating discontinuous layers. Indeed uniformly bounded multiplication operators and their adjoints then vary strongly on a cell. We prove norm continuity of the reduced family below.
+
+\newpage
+\section{A finite bulk projection at one frequency}
+In Fourier variables let $Q$ be the longitudinal projection for both fields and put $P=I-Q$. For wave vector $\xi\ne0$ the longitudinal direction is $\xi/|\xi|$. When the tangential Fourier vector vanishes, use the normal direction for the entire corresponding line, including its origin. This convention concerns a single Bloch point and makes the projections continuous through it. The two projections commute with the sector. This follows for $Q$ on the cylinder from the kernel projection of $W$, then on cells by continuity.
+
+Let $J=\diag(I_3,-I_3)$ and choose $0<m<b$. Add $R=mJP$ to both $W$ and $B$. This changes no Maxwell equation. On $P$ the free operator $W+R$ has square $|\xi|^2+m^2$, including the exceptional point. Put
+\[
+ C=(W+R)^{-1}_{P}P,\quad
+ D=Q B Q|_Q,\quad
+ S=P(B+R)P-PB QD^{-1}QBP+Q .
+\]
+The subscript $P$ denotes restriction to the range of $P$. The same formulas apply in a bulk cell. By minimization over the longitudinal component, $S\ge \min(1,b-m)I$. In a sufficiently small complex neighborhood all the inverses and principal square roots below are analytic.
+\begin{equation}
+ F=I-K,\qquad K=S^{1/2} C S^{1/2}.
+ \label{eq:bounded}
+\end{equation}
+On a cell $C$ is compact, since its nonzero Fourier blocks tend to zero. The symbol is norm-continuous in $\theta$ in the cell representation. To see this, use frequencies $(2\pi n+\theta)/L$ and conjugate by multiplication by $e^{i\theta x/L}$ on the cell. Relabeling at a full period gives the same symbol. The same argument gives norm continuity of $Q$.
+
+\subsection*{Definition}
+For each periodic bulk $j=L,R$ at a real frequency in the gap set
+\[
+ \occ_j(\theta)=\mathbf1_{(-\infty,0)}(F_j(\theta)).
+\]
+It is a finite-rank continuous projection. We call its rank the occupied band count. For nonzero tangential phase one can take $m=0$. At that choice the count is the number of positive Maxwell frequencies below the probe in the medium frozen at the probe value of $M$. Indeed $K$ is then the probe frequency times the compact inverse for the positive and negative transverse frequencies in the frozen energy metric. Equivalently scale $B$ from zero to its probe value and count eigenvalues of the resulting scalar multiple of $K$ crossing one. Dispersion away from the probe may preclude interpreting the rank as a count of physical low-frequency branches.
+
+\newpage
+\section{Reduction and the sign of a crossing}
+Eliminating $Qu$ by $D$ leaves on $P$ the equation
+\[
+ (W+R-S)x=0,\qquad x=Pu,\qquad Qu=-D^{-1}QBPx .
+\]
+The transverse block factors as
+\[
+ W+R-S=(I-SC)(W+R),\qquad
+ I-SC=S^{1/2}FS^{-1/2}.
+\]
+The first factorization uses the free graph domain and the second extends by the identity on $Q$. These are analytic equivalences with invertible auxiliary blocks. They preserve invertibility, Fredholm index, kernel dimension and the orders of analytic root chains. In particular $v=S^{1/2}x$ lies in $\ker F$.
+
+Use the inner product linear in its second slot. At a real root, for a differentiable variation with free $W$ fixed,
+\begin{equation}
+ \langle v,\dot F v\rangle=-\langle x,\dot S x\rangle
+ =-\langle u,\dot B u\rangle.
+ \label{eq:sign}
+\end{equation}
+The first identity follows by differentiating both square roots in \eqref{eq:bounded} and using $CS^{1/2}v=x$. The second follows by differentiating the stationary longitudinal quadratic form. For frequency variation the result is strictly negative. Hence a zero isolated from essential spectrum has a definite crossing form. Schur reduction onto its kernel gives an invertible linear coefficient in frequency. Its multiplicity equals its kernel dimension. When a simple physical frequency increases through a fixed probe, the corresponding eigenvalue of $F$ increases through zero.
+
+The auxiliary value $m$ can vary throughout the permitted interval. The bulk projection rank and the bundle class cannot change because the physical gap does not change. For nonzero tangential phase this deformation includes zero. When the phase vanishes, the small mass keeps the transverse inverse bounded while the physical equation retains even the static Bloch point.
+
+\subsection*{Why the projection is useful}
+The differential operator has an infinite longitudinal subspace on a compact cell. Counting every eigenvalue below a positive probe would also include the negative spectrum extending to minus infinity. Formula \eqref{eq:bounded} removes both obstacles without a frequency cutoff or a Fourier truncation. Its longitudinal elimination uses the material of the \emph{actual} junction, including the transition strip. In general one cannot splice two independently projected half-crystals and identify that splice with the physical Maxwell operator.
+
+\newpage
+\section{Two periodic ends modulo compact operators}
+Identify the cylinder with $\ell^2(\Z;\mathfrak h)$ for the sector cell space $\mathfrak h$. Use the transform $\widehat u(\theta)=\sum_n e^{-in\theta}u_n$. Let $T_j(a)$ denote the Laurent operator of symbol $a$ compressed to the right cells $n\ge0$ or the left cells $n<0$, extended by zero on the other side.
+
+\textbf{Lemma.} The reduced family is norm-continuous. Uniformly over compact parameter sets where the eliminations are defined,
+\begin{equation}
+ K=T_L(K_L)+T_R(K_R)+\text{a norm-continuous compact remainder}.
+ \label{eq:ends}
+\end{equation}
+The bulk symbols are continuous with compact values. In particular the projected gap is equivalent to Fredholmness of $F$ at real frequencies.
+
+\textit{Proof.} The Laurent operators $P,Q,C$ can be approximated in norm by finite-range block matrices using trigonometric approximation of their continuous symbols. Use compact coefficients for $C$. The multiplication matrices are cell diagonal and eventually periodic on both sides. Approximate $D^{-1}$ on $Q$ by polynomials, extending $D$ by the identity on $P$. Approximate $S^{1/2}$ in the same way. The approximations are uniform by positivity with fixed bounds, or by convergent rescaled binomial series in a small complex neighborhood. All these operations respect the sector.
+
+Each resulting word for $K$ has finite range and at least one compact cell factor. Its blocks are compact and vary in norm. In fact strong convergence on the left and strong adjoint convergence on the right suffice on multiplying a compact factor, by finite-rank approximation. There are only finitely many block types for each approximation. The word agrees with its bulk words away from finitely many normal cells. This proves \eqref{eq:ends} by passing to the limit. The proof also applies to $SC$ and $CS$.
+
+Products of compressed continuous compact-valued symbols agree with compressed products modulo compact operators. This follows first for finite Laurent sums and then by approximation. The same is true with the identity adjoined. Thus the two compressed inverses give a parametrix if both symbols are invertible. Conversely a singular symbol $I-K_j$ has a kernel vector. Long normalized cutoffs of the corresponding cell plane wave, translated arbitrarily far out that end, give a singular sequence. Approximation by finite Laurent sums verifies the residual estimate. \hfill$\square$
+
+In a common projected gap, an interface eigenfield decays exponentially. Cut it off in a periodic tail and invert the bulk equation against the compactly supported commutator source. Conjugation by a truncated exponential weight of slope $\alpha$ changes $W$ by a bounded term of norm $O(\alpha)$. The inverse remains bounded for small $\alpha$, uniformly in the truncation. Passing to the limit proves the claim, also at nearby complex frequencies with invertible bulk fibers.
+
+\newpage
+\section{A test for a specified termination}
+Let $[a,b_1]$ lie in a common projected gap, with invertible endpoint interfaces. Define $N_s=\mathbf1_{(-\infty,0)}(F(s))$ at $s=a,b_1$. Use only the two bulk paths $\occ_j(\theta,s)$ to construct a unitary $U(s)$ on the cylinder as follows. Start at $I$, and evolve with the anti-Hermitian generator
+\[
+ \partial_s U=
+ \left(\sum_{j=L,R}T_j([\partial_s\occ_j,\occ_j])\right)U.
+\]
+Its symbol on each side is the bulk parallel transport. In particular $U-I$ is of the form \eqref{eq:ends}, by the integral equation and the product rule. Set $N'=U(b_1)^* N_{b_1} U(b_1)$.
+
+\textbf{Theorem 1.} The localized-mode count in the sector, including multiplicities, is
+\begin{equation}
+ \boxed{\quad
+ n(a,b_1)=\dim\ker(N'-N_a-I)-\dim\ker(N'-N_a+I).
+ \quad}\label{eq:local}
+\end{equation}
+The difference $N'-N_a$ is compact. The answer is invariant under continuous deformations preserving the common projected gap and invertible interface endpoints. It therefore gives a local index for the actual termination.
+
+\textit{Proof.} At each invertible endpoint, functional calculus using the product rule in Section 4 gives $N_s$ the two symbols $\occ_j(s)$ modulo compact operators. The transport generator intertwines these projections, since $[[\dot\occ,\occ],\occ]=\dot\occ$. This proves compactness. The same argument works for the strict negative projections at intervening zeros, by including or excluding an isolated finite-dimensional subspace.
+
+For projections $A,B$ differing by a compact operator, $BA:\Ran A\to\Ran B$ is Fredholm by using $AB$ as parametrix. Its index is the dimension of $\Ran A\cap\ker B$ minus that of $\Ran B\cap\ker A$. These are the $+1,-1$ eigenspaces of $A-B$. Pair indices add through any intermediate projection with the same image modulo compacts. This follows by composing the Fredholm maps. Norm-close projections have zero pair index.
+
+Transport the negative projections back to $a$. On intervals without zeros the pair index is constant. At a zero the negative range gains exactly the kernel dimension by \eqref{eq:sign}. The roots are isolated by that same definite derivative, hence finite on the interval. Summing proves \eqref{eq:local}. Continuity of the endpoint Fredholm pair proves stability. \hfill$\square$
+
+\newpage
+\section{The bulk prediction for a cycle}
+Fix a probe $\omega$ in the common projected gap throughout the cycle. For each bulk choose an orthonormal frame $V_j(\theta,t)$ of $\occ_j$ continuous on $\TT_\theta\times[0,1]$. Such a frame exists by triviality over the circle and transport in $t$. At the ends let
+\[
+ V_j(\theta,1)=V_j(\theta,0)G_j(\theta),\qquad
+ c_j=\wind_\theta\det G_j.
+\]
+The integer is independent of the frame, since the determinants of a change of frame at the two ends are homotopic. With this orientation it is the first Chern number. For smooth projections it is
+\[
+ c_j=\frac{1}{2\pi i}\int_0^1\int_0^{2\pi}
+ \tr\,\occ_j[\partial_t\occ_j,\partial_\theta\occ_j]\,d\theta\,dt .
+\]
+Indeed the trace of the curvature is the exterior derivative of the trace of the frame connection. Integration leaves precisely the change in the tangential connection at the two ends.
+
+\textbf{Theorem 2.} Count upward crossings of the reference frequency positively. For a closed cycle the signed count in the sector satisfies
+\begin{equation}
+ \boxed{\qquad \sfw_t F(\omega,t)=c_R-c_L .\qquad}
+ \label{eq:cycle}
+\end{equation}
+Use the spectral flow of the self-adjoint Fredholm family for nonregular crossings. At regular crossings it has the stated physical orientation by \eqref{eq:sign}. For continuous branches the same orientation follows by counting the roots between the probe and an auxiliary frequency in a local projected gap.
+
+\subsection*{An integer requiring no interface calculation}
+Translate the right crystal from $B_R(x)$ to $B_R(x+tL)$ while the left bulk stays fixed. The notation suppresses tangential variables and frequency. On each normal Bloch fiber translate the frame at $t=0$ by the same coordinate shift. All free projections and the added mass are translation invariant. This gives a continuous frame by strong continuity of translations acting on the finite-rank range. Translation by $L$ acts as $e^{i\theta}$. Hence
+\[
+ c_R=\operatorname{rank}\occ_R,\qquad c_L=0 .
+\]
+The theorem applies with different materials on the two sides and any returning transition strip satisfying Section 1. The integer forces a crossing somewhere in the cycle if it is nonzero. A single cut can have no surface mode. Sections 12--14 give both possibilities for one pair of crystals.
+
+\newpage
+\section{Proof of the cycle formula}
+First take differentiable bulk projection paths. For continuous paths the same construction works without differentiating. Subdivide $t$ so that successive projections differ in norm by less than $1/2$. In each subinterval use the polar unitary of
+\[
+ \occ(t)\occ(t_0)+(I-\occ(t))(I-\occ(t_0))
+\]
+to transport from the initial projection there. This unitary is close to the identity and transports the ranges. With a sufficiently fine partition it has a continuous anti-Hermitian logarithm that is compact-valued and vanishes at the initial point. Exponentiate the sum of the two compressed logarithms on the cylinder and concatenate the transports. This gives a unitary $U(t)$, starting at $I$, whose two symbols $U_j$ transport $\occ_j(0)$ to $\occ_j(t)$. In the differentiable case the construction of Section 5 also works.
+
+Write $N$ for the negative spectral projection at $t=0$. The negative projections of $U(t)^*F(t)U(t)$ are compact perturbations of $N$. To compute spectral flow, subdivide into pieces with an auxiliary spectral cut just below zero missing the spectrum on each piece. The projection below that cut varies continuously and has the same symbols as $N$. The intervening finite-dimensional rank gives the exact change of the negative projection. By the projection-pair addition rule, upward spectral flow is therefore
+\[
+ \ind\big(NU(1)N:\Ran N\longrightarrow\Ran N\big).
+\]
+Indeed the endpoint pair is $N,U(1)^*NU(1)$, and postcomposition by $U(1)$ identifies the second range with the first. This proof includes crossings at the base point by consistently using strict negatives.
+
+Extend the map by the identity on the complement of $N$. Its two symbols are unitary matrices on the occupied ranges, extended by the identity on their complements. Their finite-dimensional determinants are precisely $\det G_j$ for frames transported by $U_j$. The index is the sum of their two compression indices by Section 4.
+
+For clarity, a continuous unitary loop of this type can be uniformly approximated by a finite matrix loop plus the identity. Compress its compact difference from $I$ to a common large finite subspace and take the polar unitary there. The determinant winding is unchanged. For example, project a continuous frame of the occupied spaces to that finite subspace and orthonormalize, then use the same matrices $G_j$ on the new frame. For finite matrices deform the loop to its determinant in a single coordinate by simple connectedness of the special unitary group. The compressed symbol $e^{i\theta}$ on the right acts by the backward shift, of index $+1$, and on the left by the forward shift of index $-1$. Products add indices by the compression rule. Thus the right index is $c_R$ and the left is $-c_L$. This proves \eqref{eq:cycle}. \hfill$\square$
+
+\newpage
+\section{A finite readout and absorption}
+For the compact difference $D_0=N'-N_a$ in Theorem 1, let $0<r<1$ avoid its absolute spectrum. Count eigenvalues above $r$ minus those below $-r$. This gives \eqref{eq:local}. Indeed $N'+N_a-I$ anticommutes with $D_0$ and its square is $I-D_0^2$. It pairs the positive and negative eigenvalues of magnitude strictly below one. Arbitrary increasing finite-rank orthogonal compressions tending strongly to the identity converge in norm on this compact difference. The signed threshold count is therefore eventually exact. An operator norm error bound smaller than the computed distances to both cuts certifies a finite result, counting the omitted zero eigenvalues in these distances.
+
+\textbf{Theorem 3.} Assume a real starting gap as above. On a closed cycle there is an $h>0$ such that sufficiently small analytic material perturbations preserve the signed crossing number of poles through
+\[
+ \re z=\omega,\qquad |\im z|\le h .
+\]
+Here smallness means uniform operator norm on a fixed complex neighborhood, with the continuity and tail conditions of Section 1. The sector is still reducing. For a fixed cut as in Theorem 1, the number of poles in a sufficiently thin rectangle about $[a,b_1]$ also stays equal to \eqref{eq:local}. Multiplicities are analytic multiplicities. All these fields still decay into the tails.
+
+\textit{Proof.} The Fredholm property is uniform near the compact real parameters. For $z=\omega+i\tau$, deform the starting family $F(z,t)$ linearly to $F(\omega,t)-i\tau I$. There is a common small $h$ for which the homotopy stays invertible whenever $0<|\tau|\le h$. Otherwise take a sequence of unit kernel vectors with $\tau\to0$, passing to convergent structural and deformation parameters. They converge along a subsequence to a unit kernel vector of the limiting real family. This follows from the lower bound on the complement of its finite kernel. Dividing the imaginary quadratic form by $\tau$ contradicts the strictly negative form \eqref{eq:sign} and that of $-I$. Fredholm index zero was used here. The perturbed family stays invertible at $\tau=\pm h$ by compactness. All bulk inverses remain bounded there and throughout the strip after shrinking it.
+
+Use determinant degree on the cylinder with ordered coordinates $(\tau,t)$. A simple zero $z(t)$ has positive local degree for increasing real part, as seen by the model $i\tau+\omega-z(t)$. Section 9 justifies the reduction and its equality with spectral flow. For the fixed interval use the same argument on small surrounding contours. Outside the finitely many root neighborhoods, compactness preserves invertibility. Inside each, finite Schur determinants preserve their multiplicities by the argument principle. Exponential decay follows from Section 4. \hfill$\square$
+
+\newpage
+\section{Degree and a regular radiation continuum}
+For a continuous Fredholm family $A$ of index zero on a compact cylinder, invertible on its boundary, choose a fixed finite-dimensional subspace $Y_0$ in the target such that $\Ran A+Y_0$ is the entire target. Such a choice exists by finitely many local complements and openness of surjectivity. The inverse images $A^{-1}Y_0$ form a vector bundle of rank $\dim Y_0$, by local right inverses for the projected surjections. It is trivial over the cylinder, also with an interval of homotopy parameters. Use the boundary winding of the determinant of $A:A^{-1}Y_0\to Y_0$ in continuous frames. An extending change of frame contributes zero total winding. Enlarging $Y_0$ adds a quotient isomorphism, so the answer is independent of this choice. It is unchanged by continuous invertible factors, direct sums with invertibles and deformations through boundary-invertible families. The same construction on small disks gives additivity by cancellation on internal boundaries.
+
+For $H(t)-i\tau I$ with $H$ self-adjoint Fredholm the degree equals upward spectral flow. Here are details avoiding a transversality assumption. On each short subinterval choose a small spectral window about zero whose edges miss the spectrum. The corresponding finite projection varies continuously, and the complementary block is invertible throughout the strip. First make the finitely many subdivision values invertible by small self-adjoint finite-rank corrections on their kernels with continuous local cutoffs. The loop spectral flow is unchanged by the spectral-cut definition and cancellation on subdivided parameter rectangles. The boundary degree is unchanged as well. On a subinterval the finite Hermitian path can now be deformed, fixing its ends, to one that diagonalizes the two endpoints by unitary paths and interpolates the diagonal eigenvalues. The unitary parts have no zero. The scalar part contributes one per upward change of sign and minus one per downward change. Summation proves the identity used in Theorem 3.
+
+\subsection*{Open channels}
+For an embedded mode suppose the complementary sector has a regular continuum. Use outgoing normal Bloch channels selected by outward energy flux on the real axis and continued from $\im z>0$. Assume simple real propagating phases with nonzero group velocities, no threshold, and a positive separation from all other phases in a narrow complex normal strip. Channel frames may be chosen locally. A simple root continues analytically by cell Fredholm reduction. At transparent frequencies its velocity has the sign of the normal flux by differentiating the cell pencil with respect to the normal Bloch wave number and using \eqref{eq:energy}. Thus continuation from the upper half-plane selects exactly the outward waves.
+
+Section 10 states an explicit additional regularity test for the interface in the open sector. Bulk propagation by itself does not exclude a second trapped mode.
+
+\newpage
+\section{Stability after breaking the symmetry}
+Let $\phi(x)=\sqrt{1+x^2}$ and take a small $\alpha>0$. Use the space of fields $u$ with $e^{\alpha\phi}u$ in the full curl domain. To this space add independent outgoing amplitudes $a_\ell$ multiplying cutoff Bloch waves $\chi_\ell b_\ell$. Each cutoff rises to one in its own tail and its transition lies wholly in that periodic tail. The outgoing operator is
+\begin{equation}
+ (u,a)\longmapsto
+ e^{\alpha\phi}\left(A(z)u+\sum_\ell a_\ell[W,\chi_\ell] b_\ell(z)\right).
+ \label{eq:outgoing}
+\end{equation}
+Use channels continuous around the cycle, or trivialize their complex bundle there. For the starting complementary sector assume \eqref{eq:outgoing} is bijective at the real probe for all $t$. For the fixed-interval test require the same throughout that interval. This is a forced outgoing problem on the complementary sector alone. Section 19 shows it suffices to exclude a square-integrable mode in that sector. The example below also proves bijectivity directly.
+
+\textbf{Theorem 4.} Under these conditions allow sufficiently small perturbations that mix the sectors, with continued regular outgoing channels. The counts in Theorem 3 persist for outgoing poles. At a real transparent frequency a field is confined precisely when all its propagating amplitudes vanish. For a complex pole square integrability requires all channels of nonzero amplitude to decay into their tails. This is also sufficient.
+
+\textit{Proof.} The weighted gapped sector with no amplitudes is a small bounded perturbation of the unweighted problem under exponential conjugation. At the boundaries used in Theorem 3, the inverse bounds allow the weight to be turned on continuously after choosing $\alpha$ sufficiently small. The complementary outgoing block is invertible nearby by the hypothesis at the real frequencies. It contributes zero degree. The direct sum therefore has the integer from Theorem 3. The degree remains unchanged when the sectors mix, since the fixed compact boundary stays invertible, the family remains Fredholm and the amplitudes vary continuously as specified below. The argument principle on a fixed contour gives the interval assertion.
+
+The outgoing formulation agrees with the usual continued solution on localized sources. In the upper half-plane on the lossless background its channel tails decay, and any solution is the physical one by the positive imaginary part of $B(z)$ near the interval. The inverse is meromorphic by analytic Fredholm theory. Continuation defines the sheet for perturbations, starting in the common upper region. For distinct real phases the mean squared cell amplitudes of any nonzero propagating combination are positive by Ces\`aro summation. The same argument applied to the fastest growing terms excludes a nondecaying tail at a complex pole. This proves the confinement criterion. \hfill$\square$
+
+\newpage
+\section{Continuity and a linewidth test}
+For clarity, continuity of \eqref{eq:outgoing} here refers to a bounded reduction. This handles a crystal sliding across a sharp cut. Conjugation changes $W$ by $i\alpha W_x\phi'$, where $W_x$ denotes the coefficient of $-i\partial_x$. Replace $B$ in Section 2 by $B_\alpha=B-i\alpha W_x\phi'$. For $h_\ell=e^{\alpha\phi}[W,\chi_\ell]b_\ell$, longitudinal elimination and the new unknown $y=(W+R)P e^{\alpha\phi}u$ give the reduced row
+\[
+ \left[I-S_\alpha C,\ \left((P-PB_\alpha QD_\alpha^{-1}Q)h_\ell\right)_\ell\right]
+ \quad\text{on } P L^2\oplus\bbC^{\#\mathrm{out}} .
+\]
+The eliminated block is invertible. The word approximation of Section 4 still gives norm continuity. Indeed $\phi'$ can be approximated uniformly by a function constant on each tail. The columns vary in norm by strong continuity applied to the continuous cell fields. Simple cell modes for complex phase can be obtained by keeping the real-phase domain and moving the phase change into $B$ as a bounded zeroth order term. The reduced cell equation then gives continuous transverse data, and reconstruction gives continuous fields in cell $L^2$. These arguments also justify using analytic local frames in frequency. In Section 10 one first fixes a small boundary strip for the gapped sector, then a sufficiently small weight. If necessary shrink the strip for the radiation channels. The gapped-sector zeros do not change upon further shrinking. Indeed weighted kernels embed into unweighted ones, and Section 4 gives the converse for a common small weight.
+
+\subsection*{A simple embedded mode}
+Let $u$ be a simple mode at real $\omega$ in the gapped sector. Write $\mathcal E=\int u^*(\partial_\omega B)u>0$. Suppose the first variation of $B$ under absorption is $i\gamma D$ with $D\ge0$. For a real symmetry-breaking amplitude $\delta$ suppose the first variation is $\delta V$ with $V=V^*$ interchanging sectors. Put $v$ equal to the outgoing solution of $A(\omega)v=Vu$ in the complement. Let $\Phi(v)$ be its total outward flux using the density $v^*W_xv$ and outward signs. Then
+\begin{equation}
+ -\im z=\gamma\frac{\langle u,Du\rangle}{\mathcal E}
+       +\delta^2\frac{\Phi(v)}{2\mathcal E}+o(\gamma+\delta^2).
+ \label{eq:power}
+\end{equation}
+Assume analytic variations preserving losslessness for $\gamma=0$. Projecting the first variation onto $u$ gives the first term and zero linear shift for $\delta$. At second order the only imaginary numerator is $-\im\langle u,Vv\rangle$. Integration by parts gives $\im\langle v,Vu\rangle=-\Phi(v)/2$. Boundary terms against $u$ vanish by exponential decay. This proves \eqref{eq:power}. A zero flux coefficient alone does not exclude leakage at higher orders.
+
+\newpage
+\section{Two three-dimensional crystals}
+Take $\mu=I$, no magnetoelectric coupling, tangential periods $2\pi/10$ in both directions, and $k=(1/2,0)$. Put $a_0=\pi/4$ and $L=3a_0$. The periodic function $e$ on $[0,L)$ is
+\[
+ e=\begin{cases}
+  5/4,&0\le x<2a_0,\\
+ 17/4,&2a_0\le x<3a_0.
+ \end{cases}
+\]
+Let $s=x$ on the left and $s=x+tL$ on the right. Define
+\begin{align*}
+ g_L(s,y,w)&=\cos(8s/3)\cos(10y)\cos(10w),\\
+ g_R(s,y,w)&=2\cos(8s/3)\sin(10y)\cos(10w).
+\end{align*}
+With $f_x,f_y,f_w$ the coordinate unit vectors, choose the dielectric tensor on side $j$ as
+\begin{align}
+ \eps_j={}&(1+\rho g_j)I+
+ \frac{3(e(s)-1)}{4-z^2-i\gamma z} f_w f_w^\top
+ +\delta{\bf1}_{|x|<a_0}(f_x f_w^\top+f_w f_x^\top).
+ \label{eq:medium}
+\end{align}
+This is an instantaneous positive background for $2|\rho|+|\delta|<1$ plus a passive Lorentz oscillator for $\gamma\ge0$. The material has the reality symmetry of a real time law. The lossless inequalities \eqref{eq:energy} hold in a neighborhood of $z=1$. For nonzero $\rho$ the two periodic tails are distinct. Each modulation has wave vectors spanning three dimensions, with no continuous translation symmetry.
+
+\textbf{Theorem 5.} For all sufficiently small $|\rho|$, at $\gamma=\delta=0$ the following assertions hold.
+\begin{itemize}
+ \item The projected spectrum contains propagating modes at $z=1$ and throughout a neighborhood. The sector odd under reflection of $w$ has a gap there. Its cycle index for $t\in[0,1]$ is $+1$.
+ \item In a fixed sufficiently small interval about one, the cut $t=0$ has no localized mode. The cut $t=2/3$ has precisely one, simple in the outgoing problem. Thus the two values of the local index are zero and one.
+ \item For small $\gamma,\delta$ the cycle still has signed count $+1$ for outgoing poles. The simple pole at the second cut obeys the expansion on the first page. At zero absorption it leaks for every sufficiently small nonzero $\delta$.
+\end{itemize}
+
+\newpage
+\section{Bulk gaps and the complete diffraction spectrum}
+First put $\rho=\delta=\gamma=0$. Reflection sends $w$ to $-w$ and acts on the polar field $E$ by $D_w=\diag(1,1,-1)$ and on $H$ by $-D_w$. At the fundamental tangential harmonic the odd sector has electric component $E_w=u$. The even sector has magnetic component $H_w=v$. With $k_y=1/2$ their equations at the probe are
+\[
+ -u''=(e(s)-1/4)u,\qquad -v''=q^2v,\qquad q=\sqrt3/2.
+\]
+Both functions and their normal derivatives are continuous. For the odd wave each layer has normal phase $\pi/2$. Its propagation matrix at normal wave number $r$ on $(u,u')$ is
+\[
+ T_r=\begin{pmatrix}0&1/r\\-r&0\end{pmatrix},\qquad
+ T_2T_1=\diag(-1/2,-2).
+\]
+Neither multiplier has unit modulus, so the odd sector has a gap for every normal phase. Its frozen occupied count is one. Indeed evaluate at periodic normal phase zero. The scalar frozen eigenproblem below one has count equal to the negative index of $-\partial_x^2+1/4-e$. A constant has negative form. On the mean-zero subspace the form is positive since $(2\pi/L)^2>4$. This gives exactly one negative direction by the min-max principle. Positive-frequency scalar modes and the odd Maxwell modes correspond bijectively by the curl equations.
+
+The even waves have distinct phases $\pm qL$ modulo $2\pi$, both with nonzero flux. They are the only open channels. To see this for the full field, all other tangential orders have norm at least $19/2$. At $m=0$ they satisfy
+\[
+ \|C\|\le 2/19,\qquad \|S|_P\|\le17/4,\qquad
+ \|SC\|\le17/38<1 .
+\]
+The same bounds hold on the full cylinder at every cut. The longitudinal inverse is bounded by positivity. This proves uniform invertibility of all excluded orders, including a neighborhood of the frequency and of the real phases, by bounded perturbation of $A$. In particular a small normal exponential weight is harmless.
+
+These estimates and the compact normal phase circle prove persistence of the odd gap and of exactly the two simple even propagating phases under small real $\rho$. Near a simple phase the analytic dispersion equation has a unique nearby solution with real phase for real frequency, by self-adjointness and nonzero velocity. Away from the two phases the inverse bounds persist. The ranks remain unchanged. Theorem 2 now gives $+1$ even for the distinct, fully modulated bulks.
+
+\newpage
+\section{The two cuts and the outgoing complement}
+At $t=0$ and $\rho=0$ the odd sector is a single periodic crystal, with bounded inverse near the probe. At $t=2/3$ the two high-index layers meet. Let $u$ be odd in the normal coordinate and on the right put
+\[
+ u(x)=
+ \begin{cases}
+ \sin(2x),&0\le x\le a_0,\\
+ \cos(x-a_0),&a_0<x\le L,
+ \end{cases}\qquad
+ u(x+L)=-u(x)/2\quad(x\ge0).
+\]
+This solves the odd-sector field equation at $z=1$, including continuity of $u,u'$ at every interface. The left coefficients are the reflection of the right ones. There is only one decaying scalar direction at either end. Thus the kernel has dimension one, and \eqref{eq:sign} makes the frequency simple. By choosing a small closed interval and applying Theorem 1 the two counts persist for all sufficiently small $|\rho|$.
+
+\subsection*{An actual radiation problem}
+At $\rho=0$ the even fundamental wave sees no layer at any $t$. For the forced Maxwell equations the normal components are algebraic in the tangential fields and the source near $z=1$. The remaining even system is a constant two-component first-order system with eigenvalues $\pm iq(z)$, $q(z)=\sqrt{z^2-1/4}$ positive at one. In diagonal coordinates it has the form
+\[
+ (\partial_x\mp iq(z))v_\pm=f_\pm,\qquad
+ v_\pm(x)=\int_{\mp\infty}^{x}e^{\pm iq(z)(x-s)}f_\pm(s)\,ds .
+\]
+Here the minus solution uses the integral from $x$ to $+\infty$ with a minus sign, equivalently the oriented integral from $+\infty$ to $x$. For either equation the oriented integral from its incoming end to $x$ solves the stated equation.
+
+On each outgoing side subtract the corresponding full integral times the cutoff wave. What remains is a tail integral in the decaying weighted space, bounded by convolution with an exponential of rate $\alpha-|\im q(z)|$. The incoming side has the same estimate. This gives existence and uniqueness for \eqref{eq:outgoing} once $|\im q(z)|<\alpha$. No nonzero free solution is outgoing on both ends. The other orders are invertible with the weight by Section 13. These estimates are uniform in $t$. For small $|\rho|$ use continuity from Section 11 and compactness of the cycle. The complementary hypothesis of Theorem 4 therefore holds. The signed pole count survives the interface coupling and material damping, with no assumption of an outgoing gap in the full bulk.
+
+\newpage
+\section{The absorption and leakage coefficients}
+At the second cut first set $\rho=0$. Write $h={\bf1}_{|x|<a_0}$ and $e_z=1+3(e(s)-1)/(4-z^2-i\gamma z)$. In the coupled fundamental wave set $u=E_w$ and $v=H_w$. The curl equations give
+\[
+ E_x=-k_yv/z-\delta h u,\qquad E_y=-iv'/z,
+ \qquad H_x=k_yu/z,\qquad H_y=iu'/z.
+\]
+Consequently
+\begin{align*}
+ (-\partial_x^2+k_y^2-z^2 e_z)u
+  &=-z k_y\delta h v-z^2\delta^2 h^2u,\\
+ (-\partial_x^2-q(z)^2)v&=-z k_y\delta h u .
+\end{align*}
+Tangential continuity gives continuity of $u,u',v,v'$ even at the ends of the coupling layer. The outgoing inverse in the second equation has kernel $i e^{iq(z)|x-s|}/(2q(z))$. Denote it by $G_z$. Eliminating $v$ puts the term
+\[
+ z^2\delta^2(k_y^2 hG_z h-h^2)u
+\]
+on the right of the first equation.
+
+Use the unperturbed $u$ in Section 14. Its squared integrals in high and low material are $\pi/3$ and $2\pi/3$ by geometric summation. At $z=1,\gamma=0$ the negative frequency derivative of the left operator has expectation
+\[
+ \mathcal N=\int(2e+\tfrac23(e-1))u^2\,dx=\frac{16\pi}{3},
+ \qquad \int\tfrac13(e-1)u^2\,dx=\frac{5\pi}{12}.
+\]
+Projection onto $u$ gives the absorption slope $5/64$ and the outgoing attenuation coefficient
+\[
+ \frac{k_y^2}{2q\mathcal N}\left|\int hu\,e^{iqx}\,dx\right|^2
+ =\frac{k_y^2}{2q\mathcal N}
+ \left(\frac{2q\cos(q a_0)}{4-q^2}\right)^2
+ =\frac{3q\cos^2(q\pi/4)}{338\pi}>0 .
+\]
+The open-channel amplitude thus has a nonzero linear term. The simple pole and its outgoing amplitudes vary analytically with $\rho,\gamma,\delta$ near zero. Reflection in $w$ sends $\delta$ to $-\delta$ while leaving the other parameters fixed. The frequency is even in $\delta$ and real when $\delta=\gamma=0$. Taylor expansion proves the stated error estimate and strict leading signs for the three-dimensional pair. \hfill$\square$
+
+\newpage
+\section{Uniqueness over a whole sliding period}
+For the lossless mirror-symmetric pair the crossing at the probe is unique for all sufficiently small $|\rho|$. Its position is $t_*(\rho)=2/3+O(\rho^2)$. In the layered limit its slope is exactly $9/16$. We include the argument because translating a jump is discontinuous in material norm.
+
+At $\rho=0$ the left decaying line at $x=0$ is $u=0$. The right decaying field before translation starts at $(u,u')=(1,0)$. In its first period it is $\cos x$ in the low layer and $-\tfrac12\sin(2(x-2a_0))$ in the high layer. It vanishes only at $x=2a_0$. Hence by compactness and Section 4, all crossings for small modulation lie near $t_0=2/3$. There is just one nearby simple frequency branch $\lambda(t,\rho)$ by local Schur reduction. It admits a continuous choice of Maxwell field $U(t,\rho)$ agreeing at $(t_0,0)$ with Section 14. Normalize tangential integrals by cell area.
+
+\subsection*{Control at moving discontinuities}
+The normal profile $E_w$ is continuous in $(t,\rho)$ with values in $H^1(\R_x;L^2(\TT^2))$. For this claim first use the reduced equation and reconstruction to get $L^2$ continuity of the whole field. To control tangential derivatives split off the fundamental harmonic. The sum of all higher orders satisfies a forced equation. At zero modulation its inverse, uniformly bounded by Section 13, is diagonal in these orders. It is equally bounded with one tangential derivative in $L^2$. Multiplication by $g_j$ is bounded in that norm uniformly in the cut. The Neumann series for the higher orders therefore gives their $O(|\rho|)$ bound in the stronger norm. The inverse at zero modulation is strongly continuous there by the resolvent identity and strong convergence of the material acting in that norm. Thus the higher orders vary continuously there too. Finally $\partial_x E_w=\partial_w E_x-i\lambda H_y$ gives the assertion. In particular the squared trace norms summed over any translate of a normal lattice of spacing $L$ are bounded by a constant times the squared $H^1$ norm, by applying the one-dimensional trace estimate on disjoint intervals.
+
+\subsection*{A finite-difference identity}
+For $t_2>t_1$ near $t_0$ abbreviate the two fields by $U_j$ and frequencies by $\lambda_j$. Self-adjointness gives
+\[
+ 0=(\lambda_2-\lambda_1)\langle U_1,B[\lambda_1,\lambda_2;t_2]U_2\rangle+
+ \langle U_1,(B(\lambda_1,t_2)-B(\lambda_1,t_1))U_2\rangle ,
+\]
+where the brackets on $B$ denote a frequency divided difference, extended by the derivative on the diagonal.
+
+\newpage
+\section{Direction and loss of confinement}
+The first coefficient in the identity tends to $\mathcal N=16\pi/3$ as $(t_1,t_2,\rho)\to(t_0,t_0,0)$. In fact the magnetic norm at the limiting mode equals the electric dielectric quadratic form by the equations. Divide the second term by $t_2-t_1$. The smooth modulation contributes $O(|\rho|)$. Each right-hand layer jump contributes its signed height times $L$ times an average of the $E_w$ trace product across the swept interval, with the Lorentz factor tending to one. Only the part of a swept interval in $x>0$ is used.
+
+The lattice trace estimate in Section 16 justifies replacing both fields by the limiting field in these averages, uniformly even for arbitrarily short intervals. Translation continuity in $H^1$ then gives the limiting traces. The positive jumps occur at zeros of $u$ and contribute zero, including a possible partial interval at the seam. The negative jumps have height $-3$ and their squared traces on the right are $4^{-n}$, $n\ge0$. The divided term therefore tends to $-4L$. It follows that
+\[
+ \lim_{\substack{(t_1,t_2,\rho)\to(t_0,t_0,0)\\t_2>t_1}}
+ \frac{\lambda(t_2,\rho)-\lambda(t_1,\rho)}{t_2-t_1}
+ =\frac{4L}{\mathcal N}=\frac9{16}.
+\]
+Thus the nearby branch is strictly increasing, with a uniform lower bound on its secant slopes. Opposite signs at two nearby fixed cuts persist, giving exactly one crossing. At $t_0$ the first variation in $\rho$ vanishes by the zero tangential mean of $g_j$ and \eqref{eq:sign}. Analyticity at fixed cut and the slope bound imply $t_*(\rho)=t_0+O(\rho^2)$.
+
+\subsection*{Every nearby crossing leaks after symmetry breaking}
+Shrink the real frequency interval and the parameter neighborhood if needed. At the layered cut at least one outgoing amplitude has nonzero $\delta$ derivative by Section 15. The normalized simple pole and the amplitudes are continuous in the cut and analytic in the perturbations by Section 11. All amplitudes vanish at $\delta=0$ by symmetry. The nonzero linear coefficient therefore excludes simultaneous vanishing for all sufficiently small nonzero $\delta$, uniformly near this cut. Away from its neighborhood the outgoing inverse remains bounded near the probe by compactness. For $\gamma=0$ the quadratic coefficient of $-\im z$ is also uniformly positive near the cut, by continuity. Thus the crossing number persists entirely as leaky resonances. A real confined mode at the probe would contradict this result. In this example every square-integrable solution is admissible in \eqref{eq:outgoing}, as verified on the next page.
+
+\newpage
+\section{Completeness and reproducible checks}
+Here is a useful general detail for interpreting the channel test. In a periodic tail cut off any square-integrable solution at a real frequency. Its full-cylinder bulk equation has a compactly supported commutator source. Under the cell Bloch transform this source is a finite Fourier sum. For complex normal phase, moving the phase into the curl as a bounded term gives an analytic family on a fixed cell domain. Near the real circle its inverse is meromorphic by the compact cell reduction. In a regular channel strip the only poles on the circle are the indicated simple propagating phases. A nonzero principal part of the transformed solution is incompatible with square integrability in phase. These singularities are therefore removable. The transformed solution extends analytically through the circle to a smaller strip, so its cell norms decay exponentially by contour shift, including the curls by the field equation. With a sufficiently small weight the solution is in \eqref{eq:outgoing} with zero outgoing amplitudes. The same reasoning applies to a decaying remainder after subtracting a known channel expansion.
+
+\subsection*{Direct check without the Taylor coefficients}
+The companion program propagates the four tangential variables through the coupling layer using a matrix exponential. It computes the exterior admittance from the stable multiplier of a two-layer transfer matrix at the unknown complex frequency. At the right boundary it imposes that admittance on $u$ and $v'=iq(z)v$ on the magnetic wave. At the origin it imposes $u=v=0$ by odd normal parity. It solves the resulting complex determinant equation in the layered limit, using 75 decimal digits of working precision.
+
+\begin{center}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$h$ & $(\gamma,\delta)=(h,0)$ & $(0,h)$ & $(h^2,h)$\\
+ & $-\im z/h$ & $-\im z/h^2$ & $-\im z/h^2$\\
+\midrule
+$10^{-2}$ & 0.07812506971 & 0.001478932988 & 0.07960508983\\
+$10^{-4}$ & 0.07812500001 & 0.001478919619 & 0.07960391973\\
+$10^{-8}$ & 0.07812500000 & 0.001478919617 & 0.07960391962\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The numerical check concerns the exact layer matching at $\rho=0$. The nonzero modulation results follow by the uniform operator estimates and continuity arguments. They assert an open perturbative range without a numerical design tolerance. The table gives amplitude decay at fixed real tangential wave vector. Power decay has twice the temporal exponent. No finite-device propagation distance follows from the index alone.
+
+\newpage
+\section{An equivalent physical test for the open sector}
+Under the regular channel assumptions at a real transparent frequency, the complementary bijectivity test of Section 10 is equivalent to absence of a square-integrable complementary mode. We prove this for a sufficiently small common weight $\alpha$. In particular there is no extra surjectivity assumption to check.
+
+\subsection*{Index before adding the outgoing amplitudes}
+Start with the weighted problem without amplitude columns. Write $s=+1$ on the right and $s=-1$ on the left. The two periodic symbols of $I-S_\alpha C$ are those obtained by replacing the normal wave number $\theta/L$ of the original cell pencil by $\theta/L+i s\alpha$. More precisely, the bounded reductions use the real cell domain. Their zeros and local degrees are those of the shifted pencil by Sections 2, 3 and 11. The tail identification follows from $\phi'\to s$ and the approximation in Section 4.
+
+First move the frequency to $z=\omega+i\eta$ with $0<\eta\ll\alpha$. At zero weight the whole-line operator is invertible. Indeed $\im B(z)\ge c\eta I$ gives lower bounds on the operator and its adjoint. Increase the weight $a$ from zero to $\alpha$. Every outward phase $\theta_\ell(z)$ is met once at $a=s\im\theta_\ell(z)/L$. No inward phase is met, by nonzero group velocities and the common channel strip.
+
+At a meeting the local scalar factor is, up to a nonvanishing factor,
+\[
+ \theta+i s a L-\theta_\ell(z).
+\]
+Its degree in $(\theta,a)$ is $s$. Thus the winding along increasing $\theta$ drops by $s$ as the weight passes this value. To justify this for the operator symbol, approximate the compact difference from the identity uniformly on the parameter cylinder by a compression to one finite cell subspace. On the boundary circles of small disjoint disks around the meetings and at the two weight endpoints the approximation preserves invertibility and all degrees. For the finite matrix use the determinant and the oriented boundary formula. Its winding gives the compression index with sign $s$ by Section 7, using polar deformation for nonunitary matrices. Each meeting therefore decreases the whole-line index by one. This includes simultaneous meetings at distinct phases or in different tails.
+
+Return $z$ to the real probe at weight $\alpha$. The symbols remain invertible. The weighted index is minus the number of outgoing amplitudes. Adding these finitely many columns raises the index by exactly that number.
+
+\subsection*{Kernel}
+For a homogeneous outgoing solution conservation of real normal flux forces every propagating amplitude to vanish. In each periodic tail, distinct phases are flux-orthogonal since their cross flux is constant and acquires a nontrivial phase over a cell. Every outward wave contributes strictly positive outward flux. The remainder decays. Equivalently average over successive cells to eliminate cross terms. The kernel thus consists of square-integrable modes, and Section 18 gives the converse. Index zero proves the equivalence.
+
+\newpage
+\section{Propagation along the interface}
+The structural slope $9/16$ describes sliding a cut. To compute energy transport and spatial damping at the second cut, vary $k_y$ near $1/2$ with the other tangential component fixed. A Bloch gauge puts this variation into a bounded term $(k_y-1/2)W_y$ on a common domain. Here $W_y$ is the coefficient of $-i\partial_y$ in $W$. It preserves the mirror sector. For the simple lossless mode the derivative is
+\[
+ v_y(\rho)=\frac{\partial z}{\partial k_y}
+ =\frac{\int U^*W_yU}{\int U^*(\partial_z B)U}.
+\]
+The numerator is four times the integrated phase-averaged Poynting flux in the $y$ direction. The denominator is four times the integrated dispersive energy in the transparent medium. For the Lorentz term this follows also by adding the energy of the oscillator with strength $3(e-1)$ and resonance frequency two. The common factors cancel.
+
+In the layered limit differentiate the scalar equation at $z=1$. Since $\int u^2=\pi$, this gives
+\[
+ v_y(0)=\frac{2 k_y\int u^2}{\mathcal N}=\frac3{16}.
+\]
+The velocity remains positive for small $|\rho|$. In fact $v_y(\rho)=3/16+O(\rho^2)$ since the zero tangential mean in Section 17 applies also for $k_y$ in a neighborhood. The system is reciprocal at zero loss, so the opposite tangential vector has an oppositely traveling partner. The structural index does not assert nonreciprocal transport.
+
+\subsection*{Spatial attenuation at a real frequency}
+Fix the real frequency of this unperturbed mode at the chosen $\rho$. For small $\gamma,\delta$ solve for the complex tangential wave number $k_y$ on the outgoing sheet. All reductions are analytic in the added bounded Bloch term, and $v_y(\rho)>0$ allows analytic implicit inversion. If $A(\rho),B_{\rm rad}(\rho)$ denote the two temporal coefficients on page one, then
+\[
+ \im k_y=
+ \frac{A(\rho)\gamma+B_{\rm rad}(\rho)\delta^2}{v_y(\rho)}
+ +O(\gamma^2+\gamma\delta^2+\delta^4).
+\]
+At zero modulation the two spatial amplitude coefficients are $5/12$ and $8q\cos^2(q\pi/4)/(169\pi)$. The sign corresponds to decay in $+y$ for $e^{ik_y y}$. This is a pole of the continued response. A radiating profile on that sheet need not be normalizable in the transverse direction.
+
+\newpage
+\section{A three-dimensional regularization at zero wave vector}
+We now allow the tangential Bloch vector itself to trace a loop. The original longitudinal projection has a directional singularity at zero full wave vector. In the lossless three-dimensional case Feistl and Schulz-Baldes [7, Section 6, p.~47] obtain the edge numbers by slices and leave open a regularization giving a bulk $K_0$ class for the lowest positive bands. We give an explicit one for the periodic geometry here.
+
+\textbf{Theorem 6.} On all six fields, a projected gap along a tangential loop suffices for the cycle and weak-loss conclusions of Theorems 2 and 3, even through zero tangential phase. With a complete bulk gap, the positive bands between zero and the frozen probe have a unique extension in bundle isomorphism class across the zero wave vector. Under the exponential boundary map the pair of extended bulk classes gives the physical interface gap unitary in $K_1$. The latter assertion uses the medium frozen at the probe. With dispersion, the real crossings there have the same orientation by \eqref{eq:energy}.
+
+A complete gap is needed here for the full three-torus statement. A loop needs a gap only at its own phases.
+
+\subsection*{Opposite imaginary shifts in the curl pair}
+Let $n$ be the unit vector in the positive $x$ direction. For $0<\eta<b$ put $\zeta=\xi+i\eta n$ at real free wave vector $\xi$, using the complex bilinear cross product. Write $[v]_\times u=v\times u$. Set
+\[
+ W_\eta(\xi)=
+ \begin{pmatrix}
+ 0&-[\overline\zeta]_\times\\ [\zeta]_\times&0
+ \end{pmatrix},
+ \qquad R_\eta=W_\eta-W=-i\eta J W_x .
+\]
+The correction is a constant Hermitian matrix of norm $\eta$. Add it also to $B$, setting $A_\eta=B+R_\eta$. The exact identity $W_\eta-A_\eta=W-B$ holds on the original curl domain. The shift is an auxiliary reduction of the probe pencil.
+
+The square has diagonal blocks
+\[
+ (|\xi|^2+\eta^2)I-\zeta\zeta^*,\qquad
+ (|\xi|^2+\eta^2)I-\overline\zeta\,\zeta^\top .
+\]
+Thus the kernel projection $Q_\eta$ has diagonal blocks projecting onto $\zeta$ and $\overline\zeta$. The free inverse off the kernel, extended by zero, is
+\[
+ C_\eta(\xi)=\frac{W_\eta(\xi)}{|\xi|^2+\eta^2}.
+\]
+Both symbols are uniformly continuous, and $C_\eta$ vanishes at infinity. In particular there is no exceptional Bloch point.
+
+\newpage
+\section{A bounded inverse off the static fields}
+The same formulas apply on the periodic cells and the actual cylinder. Write $A=A_\eta$, $Q=Q_\eta$ and $C=C_\eta$ in this section only. Put
+\[
+ E=A^{1/2}Q(Q A Q|_Q)^{-1}QA^{1/2},
+ \qquad T=(I-E)A^{1/2}C A^{1/2}(I-E),\qquad F_\eta=I-T .
+\]
+At a real probe, $E$ is the orthogonal projection onto the kernel of
+\[
+ H_\eta=A^{-1/2}W_\eta A^{-1/2},
+ \qquad \mathcal D(H_\eta)=A^{1/2}\mathcal D(W).
+\]
+This operator is self-adjoint by the bounded invertible congruence. The identity $QA^{1/2}(I-E)=0$ gives $H_\eta T=I-E$ and $T H_\eta=I-E$ on its domain. Thus $T$ is its bounded inverse on the orthogonal complement, zero on the kernel. The inverse norm is bounded by $\|A\|/\eta$. In particular a uniform open interval separates the nonzero spectrum from zero.
+
+\subsection*{The interface and its derivative}
+All factors extend analytically to a neighborhood of the real probe by positivity. The following exact factorization avoids any need to choose varying transverse domains.
+\[
+ W-B=A^{1/2}F_\eta
+       \left(A^{-1/2} W_\eta-EA^{1/2}\right).
+\]
+Indeed $(I-T)(H_\eta-E)=H_\eta-I$. The last factor is invertible from the free graph domain to $L^2$, with inverse $A^{-1/2}(T-E)$. This inverse is analytic even in the graph norm, since $W_\eta A^{-1/2}(T-E)=A^{1/2}(I-E)$. At a root $u$, the last factor maps $u$ to $\Psi=A^{1/2}u$. Differentiating the factorization at fixed free operator therefore gives
+\[
+ \langle\Psi,\dot F_\eta\Psi\rangle=-\langle u,\dot B u\rangle .
+\]
+
+On each bulk cell $T$ is compact. Over the cylinder it has exactly the two symbol property of Section 4, with $C_\eta$ as compact cell factor. All free factors are norm-continuous in the Bloch phases by uniform continuity, using a cell gauge and relabeling Fourier indices at period boundaries. The ungauged fields on a cell give periodic symbols. Thus the proofs of Sections 6--9 apply to $F_\eta$ along any tangential loop. Structural parameters can vary as well. This establishes the first assertion of Theorem 6.
+
+\newpage
+\section{Identification of the lowest bands}
+For a gapped bulk the continuous finite-rank projection on the three-torus is
+\[
+ \Pi_\eta=\mathbf1_{(-\infty,0)}(F_\eta)=
+ \mathbf1_{(0,1)}(H_\eta).
+\]
+It varies continuously for $0<\eta<b$, since the physical gap is unchanged and the reduction is continuous. Its bundle class is independent of the shift. The same construction works for any unit shift direction on all six fields.
+
+\subsection*{Identification away from the zero phase}
+On a compact set missing zero phase all free Fourier wave vectors have modulus bounded below by $d>0$. Hence $C_\eta,Q_\eta$ extend in norm to their ordinary zero-shift values there. All the constructions of Section 22 remain valid at $\eta=0$ on this set. The projection deforms to the positive-energy projection of $B^{-1/2}WB^{-1/2}$ between zero and one, exactly the physical positive bands below the probe for $M$ frozen at that probe.
+
+The punctured three-torus retracts onto the complement of an open small ball. Identification on the latter suffices for bundle isomorphism on the punctured torus. Any two extensions agree up to isomorphism. Indeed trivialize both on the ball. The isomorphism on the exterior gives, after polar normalization, a map from $S^2$ to the unitary group of the common rank. It extends over the ball since $\pi_2(U(l))=0$ by the sphere fibrations of the unitary groups. This proves uniqueness in class. We make no claim of a pointwise limit for the original projection at zero.
+
+\subsection*{Consistency with the fixed-sector construction}
+The normal shift respects the sectors of Section 1. The sector projection commutes with $W_x$ by commuting $W$ with smooth scalar multipliers in $x$, and commutes with $J$. At a fixed tangential phase the normal shift can be connected to the small transverse mass of Section 2. Use free operator $W_\eta+\mu J(I-Q_\eta)$ and add its entire correction also to $B$. Take $\eta=\epsilon\cos s,\ \mu=\epsilon\sin s$, $0\le s\le\pi/2$, $2\epsilon<b$. The nonzero squared frequencies are $|\xi|^2+\epsilon^2$ by anticommutation. Even at fixed zero tangential phase, on the normal Fourier line $Q_\eta$ is exactly the normal projection. On the other lines the transverse Fourier length is bounded below. Thus this homotopy is continuous for each fixed tangential phase.
+
+At the mass endpoint the Schur reduction and the inverse-off-kernel reduction give isomorphic occupied bundles. In Section 2 notation put $A=B+R$ and $\Gamma=(I-E)A^{1/2}P S^{-1/2}$. Then $\Gamma^*\Gamma=P$ by the Schur formula and $T=\Gamma K\Gamma^*$. The two positive spectral spaces above one are therefore identified.
+
+\newpage
+\section{The physical interface class}
+With a complete common gap let the tangential parameters range over $\TT^2$. Section 4 gives an extension with ideal $C(\TT^2,\mathcal K)$ and quotient two copies of $C(\TT^3,\mathcal K)$, using respectively the cylinder and cell compact operators. Indeed take sums of two compressed symbols and continuous compact remainders. Products have this form. The essential norm modulo the remainders is the larger symbol norm, by compression and long translated wave packets. Thus the algebra is closed and the symbol map has exactly the indicated kernel.
+
+Let $g$ be a decreasing switch, continuous, equal to one below a small neighborhood of zero and zero above it. Put its transition in the common essential gap of $F_\eta$ and inside $(-1/2,1/2)$. Then $g(F_\eta)$ lifts $(\Pi_{\eta,L},\Pi_{\eta,R})$ by functional calculus, with $g(1)=0$. Using the negative exponential convention the boundary class is
+\[
+ \partial[(\Pi_{\eta,L},\Pi_{\eta,R})]
+ =[\exp(-2\pi i g(F_\eta))].
+\]
+For $s>0$ set $g_1(s)=g(1-1/s)$, and put $g_1(s)=1$ for $s\le0$. This continuous switch decreases through one in the frequency variable. By the inverse formula including the zero subspace,
+\[
+ \exp(-2\pi i g(F_\eta))=\exp(-2\pi i g_1(H_\eta)).
+\]
+
+\subsection*{Removing the shift in the interface observable}
+The bulk gap at one is uniform even for $0\le\eta\le\eta_0<b$, since $H_\eta-I$ is congruent to the fixed invertible bulk pencil $W-B$. For the cylinder it is the essential gap that is uniform. For instance $W_\eta-\lambda A_\eta=W-B-(\lambda-1)A_\eta$ remains Fredholm uniformly near one by openness, continuity in local Bloch gauges and compactness. Thus one can choose the preceding switches with a common narrow transition. The function $s\mapsto\exp(-2\pi i g_1(s))-1$ is continuous with compact support there. Its functional calculus is a continuous compact family down to zero shift. Norm-resolvent continuity follows directly from
+\[
+ (H_\eta-i)^{-1}=A_\eta^{1/2}(W_\eta-iA_\eta)^{-1}A_\eta^{1/2}
+\]
+in each Bloch gauge. This proves
+\[
+ \boxed{\quad\partial[(\Pi_{\eta,L},\Pi_{\eta,R})]
+ =[\exp(-2\pi i g_1(B^{-1/2}WB^{-1/2}))].\quad}
+\]
+The correction has disappeared from the physical interface observable. An upward crossing contributes positive winding with these switch and exponential conventions. \hfill$\square$
+
+\subsection*{Asymptotically periodic tails}
+The class formula also holds when the fixed probe material converges in essential supremum to its periodic limits. Replace the tails outside $|x|\le NL$ by those limits. The materials converge in operator norm, hence so do $T$ and its two symbols at fixed positive shift by Section 22. The closed compression algebra gives the same lift and Fredholm conclusion. This argument concerns the class formula only.
+
+This identifies the extension of [7, Proposition 2.11(iv)] after tangential Bloch transformation, with its $(+,-)$ order corresponding here to $(R,L)$. The edge ideal and bulk algebras have the stated cell representations by [7, Remark 2.10 and Proposition 2.3]. Its smooth cutoffs differ from the half-line cutoffs on finitely many cells, so their compressions of a compact-valued Laurent symbol differ by continuous compact families by finite Laurent approximation. The weights of [7, (26)--(27)] have the required tail convergence, first on finite tensor sums and then by norm closure.
+
+\newpage
+\section{The shift caused by three-dimensional modulation}
+For $\gamma=\delta=0$ write $e_*(x)$ for the dielectric at $t_0=2/3$ in the layered limit. The actual crossing moves to $t<t_0$. This variation can be computed despite the absence of a complete gap.
+
+Remove the fundamental tangential phase. The four nonzero Fourier coefficients of $g u$ have increments $(10p,10l)$ with $p,l=\pm1$, and are
+\[
+ f_{p,l}(x)=
+ \begin{cases}
+ \cos(8x/3)u(x)/4,&x<0,\\
+ -ip\cos(8(x+2a_0)/3)u(x)/2,&x>0 .
+ \end{cases}
+\]
+Define the positive whole-line operators
+\[
+ D_p=-\partial_x^2+(1/2+10p)^2+99e_*(x).
+\]
+A half-period translation in $w$ reverses $\rho$ and preserves the sector. The simple frequency at a fixed cut is even analytic in $\rho$. At $t_0$ it satisfies
+\[
+ \lambda(t_0,\rho)=1+\lambda_2\rho^2+O(\rho^4),\qquad
+ \lambda_2=\frac{99}{\mathcal N}\sum_{p,l=\pm1}
+ \langle f_{p,l},D_p^{-1} f_{p,l}\rangle>0.
+\]
+
+Indeed the first electric variation $Y$ in an excited order satisfies
+\[
+ (\curl\curl-I)Y=j f_w,\qquad j=(e_*-1)Y_w+f_{p,l}.
+\]
+Here $f_w$ is the coordinate vector of Section 12. Taking the divergence gives $\nabla\cdot Y=-\partial_w j$. Substitution into the $w$ equation gives
+\[
+ (-\partial_x^2+(1/2+10p)^2+99)Y_w=-99j,\qquad
+ Y_w=-99D_p^{-1}f_{p,l}.
+\]
+No normal derivative acts on $e_*$. A first variation in the fundamental order can only add a multiple of the unperturbed mode and has zero pairing with the modulation. Projecting the second-order equation onto that mode gives the asserted expression. The order count here is exact for this coefficient only.
+
+The joint secant limit of Section 17 now yields
+\[
+ t_*(\rho)=\frac23-\frac{16}9\lambda_2\rho^2+o(\rho^2).
+\]
+In particular the true crossing lies strictly before the seam for every sufficiently small nonzero $\rho$. A finite-difference calculation of the four scalar problems gives $\lambda_2\approx0.02069185$. Its sign follows from strict positivity independently of that estimate.
+
+\newpage
+\section{A corner in the dispersion as a function of the cut}
+At fixed sufficiently small $\rho\ne0$ the branch is continuous and strictly increasing near $t_0$, but its two derivatives there differ. Set $\beta(z)=3z/(4-z^2)$ and $\mathcal E=\langle U,\partial_z B\,U\rangle$ at the perturbed mode. The finite-difference identity and trace estimates of Sections 16--17 applied at a regular cut give
+\[
+ \partial_t\lambda=-\frac{1}{\mathcal E}\left(
+ \rho\lambda\int_{x>0} E^*(\partial_t g_R)E+
+ L\beta(\lambda)\sum_{x_j>0}\Delta e_j\|E_w(x_j)\|^2\right).
+\]
+The norms here are tangential cell norms. Every jump moves at velocity $-L$. The positive seam jump is included only on approach from the left. Thus
+\[
+ \partial_t^-\lambda(t_0,\rho)-\partial_t^+\lambda(t_0,\rho)
+ =-\frac{3L\beta(\lambda)}{\mathcal E}\|E_w(0)\|^2 .
+\]
+
+\subsection*{Why this difference is strict}
+For each $p,l$, the first-order trace $-99(D_p^{-1}f_{p,l})(0)$ is nonzero. The real part comes only from the left. Since the potential lies between $14^2$ and $24^2$, positivity and comparison with the two constant potentials give
+\[
+ e^{-24r}/48\le G_p(0,-r)\le e^{-14r}/28,\qquad r>0
+\]
+for the inverse kernel. Positivity follows by testing the equation with the negative part. Apply the resolvent identity to nonnegative sources to obtain the comparison, then approximate point masses or use continuity of the kernels. The real forcing at $-r$ is negative for $0<r<3\pi/16$. Omitting the common factor $1/4$, the part from $0<r<1/10$ has magnitude at least $e^{-2.4}/19200$, using $\sin(2r)\ge r$ and $\cos(8r/3)\ge1/2$. The entire possible opposite tail is bounded by $e^{-21\pi/8}/392$, strictly smaller. This proves strict negativity of the derivative difference.
+
+The remainder in the position formula of Section 25 is in fact $O(\rho^4)$. The derivative expression above is even in $\rho$ with a uniform analytic expansion on either side. Indeed the simple-root reduction and the tangential Neumann series of Section 16 have uniform bounds on a common smaller complex disk. Trace bounds hold there as well. Use a local analytic field normalization and reflected analytic extensions for conjugate factors. The denominator stays bounded away from zero. Therefore $\partial_t\lambda(t,\rho)=\partial_t\lambda(t,0)+O(\rho^2)$ uniformly on each side. The layered transfer matrices are analytic separately up to the seam, giving $\partial_t\lambda(t,0)=9/16+O(|t-t_0|)$. Use the mean value theorem on the interval of length $O(\rho^2)$ between $t_*$ and $t_0$.
+
+\newpage
+\section*{Relation to earlier results}
+The problem concerns local or bulk information for interface waves in three-dimensional dispersive media with incomplete gaps. The distinction between a termination and a cycle matters. Even a nonzero cycle invariant need not force any mode at a particular cut. Sections 12--14 exhibit the two outcomes with the same distinct periodic materials.
+
+The scalar dislocation index and its interpretation by translating a periodic potential are established ideas [1]. Second-order elliptic operators on a channel admit a general interface spectral-flow theory [2]. The compression-index and projection-transport steps above use familiar mechanisms. The additional work here is the reduction for the unbounded vector curl pencil with longitudinal null fields, the frequency derivative that identifies physical crossings, and the continuation of the bulk prediction when another symmetry sector already propagates.
+
+For lossless frequency-independent weights [7] gives a three-dimensional bulk-interface theorem and obtains the lowest-band contribution to the edge numbers by slices. Sections 21--24 supply a regularized class over the entire three-torus and identify its boundary class.
+
+Radiation induced by perturbing a guided mode in anisotropic layered media has substantial prior theory [3]. Local markers for radiative photonic systems and three-dimensional higher-order photonic boundary modes are studied in [4,5]. The outgoing operator principle and quadratic radiation law themselves are established tools. In [6] a matched-trace winding and a homogeneous Lorentz sheet provide an illustrative example. Equations \eqref{eq:local} and \eqref{eq:cycle} give independent predictions before matching outgoing modes. The three-dimensional example has no surface sheet, and a projected gap in only one symmetry sector suffices.
+
+\subsection*{References}
+[1] D. Gontier, \emph{Edge states in ordinary differential equations for dislocations}, \href{https://arxiv.org/abs/1908.01377}{arXiv:1908.01377}.
+
+[2] D. Gontier, \emph{Edge states for second order elliptic operators in a channel}, \href{https://arxiv.org/abs/2102.00275}{arXiv:2102.00275}.
+
+[3] S. P. Shipman and A. T. Welters, \emph{Resonant electromagnetic scattering in anisotropic layered media}, \href{https://arxiv.org/abs/1307.1108}{arXiv:1307.1108}.
+
+[4] A. Cerjan and T. A. Loring, \emph{Tutorial: Classifying Photonic Topology Using the Spectral Localizer and Numerical K-Theory}, \href{https://arxiv.org/abs/2411.03515}{arXiv:2411.03515}.
+
+[5] Z. Wang et al., \emph{Realization of a three-dimensional photonic higher-order topological insulator}, \href{https://arxiv.org/abs/2404.05649}{arXiv:2404.05649}.
+
+[6] Q. Qian, \emph{An outgoing local index and a solvable radiative transition}, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3080}{Physics Commons 3080} (2026).
+
+[7] T. Feistl and H. Schulz-Baldes, \emph{Bulk-interface correspondence for lossless topological photonic crystals}, \href{https://arxiv.org/abs/2612.01223v1}{arXiv:2612.01223v1}, especially Section 6.
+
+\subsection*{Scope}
+The construction assumes a transparent starting interval with positive energy derivative, a specified reducing sector with a projected gap, and regular open channels when symmetry is broken. The results make no bulk-only claim at a single arbitrary cut or at a channel threshold. The local index needs endpoint information on the actual junction.
+\end{document}
